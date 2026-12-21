@@ -4,7 +4,8 @@ BOT_TOKEN = "9111317983:AAEV2-7LR2CrzYUqMn5lZdVRgWOAu3-Alys"
 CHAT_ID = "7605621510"
 
 def telegramga_yuborish(matn):
-    manzil = "https:// + api.telegram.org + /bot + BOT_TOKEN + /sendMessage"
+    host = "api.telegram.org"
+    manzil = f"https://{host}/bot{BOT_TOKEN}/sendMessage"
     malumot = {
         "chat_id": CHAT_ID,
         "text": matn,
