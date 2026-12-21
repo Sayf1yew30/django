@@ -16,7 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from pages.views import bosh_sahifa , post_batafsil, post_yaratish, post_ochirish,post_tahrirlash, PostListCreateAPI,PostDetailAPI
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
+from pages.views import bosh_sahifa , post_batafsil, post_yaratish, post_ochirish,post_tahrirlash, PostListCreateAPI,PostDetailAPI, RegisterAPI
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', bosh_sahifa, name='home'),
@@ -26,5 +30,17 @@ urlpatterns = [
     path('post/<int:pk>/ochirish/', post_ochirish, name='post_ochirish'),   
     path('api/posts',PostListCreateAPI.as_view(),name='api_posts'),
       path('api/posts/<int:pk>/', PostDetailAPI.as_view(), name='api_post_detail'),  # <-- YANGI MANZIL
+# Blog API
+    path('api/posts/', PostListCreateAPI.as_view(), name='api_posts'),
+    path('api/posts/<int:pk>/', PostDetailAPI.as_view(), name='api_post_detail'),
+
+    # JWT Login (Token olish) manzillari
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+ # JWT Login va Register manzillari
+    path('api/register/', RegisterAPI.as_view(), name='api_register'),  # <-- YANGI MANZIL
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 
 ]
+
