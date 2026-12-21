@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Maqolani o'chirish</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; background: #f4f4f9; }
+        .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        button { background: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        a { margin-left: 15px; text-decoration: none; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>"{{ post.sarlavha }}" maqolasini rostdan ham o'chirmoqchimisiz?</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit">Ha, o'chirish</button>
+            <a href="/post/{{ post.id }}/">Bekor qilish</a>
+        </form>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ post.sarlavha }}</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 700px;
+        margin: 40px auto;
+        background: #f4f4f9;
+      }
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #0066cc;
+        margin-top: 0;
+      }
+      small {
+        color: #777;
+        display: block;
+        margin-bottom: 20px;
+      }
+      .orqaga {
+        display: inline-block;
+        margin-top: 20px;
+        text-decoration: none;
+        color: #0066cc;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>{{ post.sarlavha }}</h1>
+      <small>Joylangan vaqti: {{ post.yaratilgan_vaqt }}</small>
+      <p>{{ post.matn }}</p>
+      <div style="margin-top: 25px; margin-bottom: 15px;">
+            <a href="/post/{{ post.id }}/tahrirlash/" style="background: #ffc107; color: black; padding: 8px 15px; text-decoration: none; border-radius: 5px; margin-right: 10px;">✏️ Tahrirlash</a>
+            <a href="/post/{{ post.id }}/ochirish/" style="background: #dc3545; color: white; padding: 8px 15px; text-decoration: none; border-radius: 5px;">🗑️ O'chirish</a>
+        </div>
+
+      <a href="/" class="orqaga">← Bosh sahifaga qaytish</a>
+    </div>
+  </body>
+</html>
