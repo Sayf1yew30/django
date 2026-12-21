@@ -21,6 +21,9 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
 )
 from pages.views import bosh_sahifa , post_batafsil, post_yaratish, post_ochirish,post_tahrirlash, PostListCreateAPI,PostDetailAPI, RegisterAPI
+from django.conf import settings
+from django.conf.urls.static import static
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', bosh_sahifa, name='home'),
@@ -44,3 +47,5 @@ urlpatterns = [
 
 ]
 
+if settings.DEBUG:
+     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -3,4 +3,4 @@ from .models import POST
 class PostForm(forms.ModelForm):
     class Meta:
         model = POST
-        fields = ['sarlavha','matn']
+        fields = ['sarlavha','matn', 'rasm']

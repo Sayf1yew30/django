@@ -5,7 +5,7 @@ from .models import POST
 class PostSerializer(serializers.ModelSerializer):
     class Meta:
         model = POST
-        fields = ['id','sarlavha','matn', 'yaratilgan_vaqt']
+        fields = ['id','sarlavha','matn', 'rasm', 'yaratilgan_vaqt']
 
 # --- YANGI REGISTER SERIALIZER ---
 class RegisterSerializer(serializers.ModelSerializer):
