@@ -11,4 +11,4 @@ def yangi_post_xabari(sender, instance, created, **kwargs):
             f"📌 <b>Sarlavha:</b> {instance.sarlavha}\n"
             f"📝 <b>Matn:</b> {instance.matn[:150]}..."
         )
-        telegramga_yuborish(xabar)
+        telegramga_yuborish(xabar, instance.rasm if instance.rasm else None)
